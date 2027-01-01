@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RK Stock Screener – NSE stock research</title>
+<meta name="theme-color" content="#12303a"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-apple.png">
+<style>
+:root{--ink:#12202a;--mut:#5b6b75;--bg:#eef2f4;--card:#fff;--ln:#d5dde2;--ac:#0e6b63;--ac2:#e8f3f1;--bad:#a63a3a;--ok:#1f7a4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#12303a;color:#fff;padding:28px 20px 0}
+.w{max-width:1080px;margin:0 auto}
+h1{font:600 30px/1.2 Georgia,"Iowan Old Style",serif;margin:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.brand{display:flex;align-items:center;gap:12px}.mail{color:#b9cfd4;font-size:14px;text-decoration:none;border:1px solid #3d6068;padding:5px 12px;border-radius:99px}.mail:hover{color:#fff;border-color:#b9cfd4}header p{margin:0 0 18px;color:#b9cfd4;max-width:62ch}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;color:#b9cfd4;font:inherit;padding:10px 16px;cursor:pointer;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5fb3a9;outline-offset:1px}
+main{padding:22px 20px 60px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font:600 20px Georgia,serif;margin:0 0 10px}h3{font-size:15px;margin:14px 0 6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--mut)}input,select{width:100%;padding:8px;border:1px solid var(--ln);border-radius:6px;font:inherit;margin-top:3px;background:#fff}
+.btn{background:var(--ac);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}.btn.s{background:var(--ac2);color:var(--ac)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--ln);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.two li{margin-bottom:6px}details summary{cursor:pointer}.tw{overflow-x:auto}nav{overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}@media print{header,nav,.row,.btn{display:none!important}}.tw{overflow-x:auto}.pos{color:var(--ok)}.neg{color:var(--bad)}
+.big{font:600 34px Georgia,serif}.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--ac2);color:var(--ac);font-size:13px;margin:2px 4px 2px 0}.pill.warn{background:#f6e4e4;color:var(--bad)}
+canvas{width:100%;height:260px;border:1px solid var(--ln);border-radius:8px;background:#fff;margin-bottom:12px}
+.bar{height:8px;background:var(--ac2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.note{font-size:13px;color:var(--mut)}.msg{padding:10px 12px;border-radius:8px;background:#f6e4e4;color:var(--bad);margin-top:10px}
+ul{margin:6px 0;padding-left:20px}footer{font-size:12px;color:var(--mut);max-width:1080px;margin:0 auto;padding:0 20px 30px}
+@media(prefers-reduced-motion:no-preference){.card{animation:f .25s}@keyframes f{from{opacity:.4}}}
+
+.ac{position:relative}.aclist{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;border:1px solid var(--ln);border-radius:8px;box-shadow:0 8px 24px #0002;max-height:340px;overflow:auto;margin-top:4px}
+.aci{padding:9px 12px;cursor:pointer;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid #eef2f4}.aci span:nth-child(2){flex:1;color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.aci:hover,.aci.on{background:var(--ac2)}
+#q,#q2{font-size:18px;padding:12px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:4px 12px;font-size:14px;cursor:pointer}
+.rb{margin:14px 0}.rbh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.rbt{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#f1d6d6,#e6ece9 50%,#d4eadf);margin:12px 0 6px}
+.rbt i{position:absolute;top:-6px;width:4px;height:22px;background:#000;border-radius:2px;transform:translateX(-50%)}.rbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.kvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.kv{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:#fafcfc}.kv span{display:block;font-size:12px;color:var(--mut)}.kv b{font-size:16px}.kv.na b{color:#9aa7ae;font-weight:500}
+.swot{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.swot>div{border:1px solid var(--ln);border-radius:8px;padding:10px 14px}.swot h3{margin:0 0 4px}.swot .s{border-top:4px solid var(--ok)}.swot .w{border-top:4px solid var(--bad)}.swot .o{border-top:4px solid var(--ac)}.swot .t{border-top:4px solid #555}
+.gauge{text-align:center}.cat{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;margin:5px 0;font-size:14px}.cat .bar{height:10px}.cat.na{color:#9aa7ae}
+.os{margin:16px 0}.ost{position:relative;height:30px;background:#f3f6f7;border-radius:6px}.osb{position:absolute;top:6px;height:18px;border-radius:4px;background:linear-gradient(90deg,#efc9c9,#cfe6d9)}.osm{position:absolute;top:2px;width:3px;height:26px;background:#555;transform:translateX(-50%)}.osp{position:absolute;top:-6px;width:3px;height:42px;background:#000;transform:translateX(-50%)}
+.osv{display:flex;justify-content:space-between;font-size:13px;margin-top:4px;gap:6px;flex-wrap:wrap}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.tile{border-radius:8px;padding:10px;text-align:center;border:1px solid var(--ln)}.tile b{font:600 22px Georgia,serif;display:block}
+.cb{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;padding:6px 0}.cbc{min-width:58px;text-align:center;font-size:12px}.cbp{height:130px;display:flex;align-items:flex-end;justify-content:center;gap:3px}.cbp i{display:block;width:20px;border-radius:3px 3px 0 0}.cbp .a{background:var(--ac)}.cbp .b{background:#555}.cbv{color:var(--ac);font-weight:600}.cbn{color:#555}.cbl{color:var(--mut)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
+.pb{margin:10px 0;font-size:14px}.pb div.r{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center}.pb .bar{height:9px}.pb .gr{background:#c8d0d5}.pb .gr i{background:#777}
+.stack{display:flex;height:28px;border-radius:6px;overflow:hidden;font-size:12px;color:#fff}.stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.mini{position:relative;width:90px;height:6px;border-radius:3px;background:#dfe6ea;display:inline-block;vertical-align:middle}.mini i{position:absolute;top:-4px;width:3px;height:14px;background:#000;transform:translateX(-50%)}
+.cap{display:inline-block;font-size:12px;color:var(--mut)}details.card summary{cursor:pointer;font-weight:600}button.link{background:none;border:0;color:var(--ac);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+@media(max-width:560px){.cat{grid-template-columns:110px 1fr 38px}.tiles{grid-template-columns:1fr}}
+.srow{display:flex;gap:10px;align-items:flex-start}.srow .ac{flex:1}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.chip{padding:3px 10px}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.mid{color:#b27a00;font-weight:600}.same{color:#5b6b75}.blue{color:#2563eb;font-weight:600}
+.bar.good i{background:var(--ok)}.bar.bad i{background:var(--bad)}.bar.mid i{background:#d99a00}.bar.same i{background:#8aa0a8}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 5px 0 0;vertical-align:-2px}.dot.bear{background:#c0392b}.dot.base{background:#2563eb;border-radius:3px;transform:rotate(45deg)}.dot.bull{background:#1f8a4c}
+.tiles{grid-template-columns:repeat(3,1fr)}.tile.bear{background:#fdecec;border-color:#e8b4b4}.tile.base{background:#e9f0fe;border-color:#b5c9f5}.tile.bull{background:#e6f5ec;border-color:#a8d5ba}.tile small{display:block;color:#5b6b75;font-size:12px;margin-bottom:2px}
+.ost{position:relative;height:40px;background:#f3f6f7;border-radius:6px;margin-top:20px}.osl,.osr{position:absolute;top:11px;height:18px}.osl{background:linear-gradient(90deg,#eba39a,#f6d5d1);border-radius:4px 0 0 4px}.osr{background:linear-gradient(90deg,#c4e6d1,#8ccaa6);border-radius:0 4px 4px 0}
+.osk{position:absolute;top:10px;width:20px;height:20px;border-radius:50%;transform:translateX(-50%);border:3px solid #fff;box-shadow:0 0 0 1px #0003}.osk.bear{background:#c0392b}.osk.bull{background:#1f8a4c}.osk.base{background:#2563eb;border-radius:4px;transform:translateX(-50%) rotate(45deg)}
+.osp{position:absolute;top:-6px;width:3px;height:52px;background:#000;transform:translateX(-50%);border-radius:2px;z-index:2}.osn{position:absolute;top:-22px;font-size:12px;font-weight:700;transform:translateX(-50%);white-space:nowrap;color:#000}
+.sq{border:1px solid var(--ln);border-radius:8px;padding:10px 14px}.sq h3{margin:0;display:flex;justify-content:space-between;align-items:center}.sbar{height:10px;border-radius:5px;background:#e8eef1;overflow:hidden;margin:6px 0 8px}.sbar i{display:block;height:100%}
+.sq.s{border-top:5px solid var(--ok)}.sq.s .sbar i{background:var(--ok)}.sq.w{border-top:5px solid var(--bad)}.sq.w .sbar i{background:var(--bad)}.sq.o{border-top:5px solid #2563eb}.sq.o .sbar i{background:#2563eb}.sq.t{border-top:5px solid #b27a00}.sq.t .sbar i{background:#d99a00}
+.sq ul{list-style:none;padding:0;margin:0}.sq li{padding:7px 0;border-top:1px solid #eef2f4}.sq li:first-child{border-top:0}.dots{letter-spacing:2px;font-size:11px;color:#444}.why{display:block;color:#5b6b75;font-size:13px;margin-top:1px}
+.nb{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#e9a79f,#eee 50%,#9fd3b3);margin:8px 0 4px}.nb i{position:absolute;top:-5px;width:5px;height:26px;background:#000;border-radius:3px;transform:translateX(-50%)}
+.kgh{margin:16px 0 8px;font-size:14px;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:10px}.tcol{border:1px solid var(--ln);border-radius:8px;padding:10px 12px}.tcol h3{display:flex;justify-content:space-between;margin:0}.tcol ul{list-style:none;padding:0;margin:6px 0 0}.tcol li{padding:8px 0;border-top:1px solid #eef2f4}.tcol .bar{margin-top:4px}.iv{display:flex;justify-content:space-between;font-size:14px}.t-good{border-top:5px solid var(--ok)}.t-same{border-top:5px solid #9aa7ae}.t-bad{border-top:5px solid var(--bad)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}.brand{flex-wrap:wrap}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rk{margin-left:12mm;font:italic 900 42px/1 Georgia,"Times New Roman",serif;letter-spacing:.1em;background:linear-gradient(135deg,#fff 5%,#8fe6d6 55%,#2fb3a3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #071a1f);position:relative;padding:0 6px 7px;transform:skew(-4deg)}
+.rk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#8fe6d6,transparent)}
+.rf{background:#e8f3f1;color:#0e6b63;border:0;border-radius:99px;padding:7px 15px;font:600 14px system-ui,sans-serif;cursor:pointer}.rf:hover{background:#fff}.rf[disabled]{opacity:.6;cursor:default}
+.rfp{background:#0f3f4a;border:1px solid #2c6672;border-radius:10px;padding:12px 14px;margin:10px 0;color:#dff3f0}.rfm{margin:8px 0;padding:8px 12px;border-radius:8px;background:#e8f3f1;color:#0e6b63;font-size:14px}.rfm.err{background:#f6e4e4;color:#a63a3a}
+@media(max-width:560px){.rk{margin-left:6mm;font-size:34px}}
+</style></head><body>
+<header><div class="w"><div class="top"><div class="brand"><img src="icon-logo.png" alt="" width="46" height="46"><h1>RK-Stock-Screener</h1><span class="rk" aria-label="RK">RK</span></div><div class="tools"><a class="mail" href="mailto:gmailrk1@gmail.com">gmailrk1@gmail.com</a></div></div>
+<p>Deep, plain-language research on NSE stocks: price position, key figures, news, strengths and weaknesses, score, valuation and bull/bear price outlook. For understanding businesses, not trading signals.</p>
+<nav role="tablist"><button role="tab" aria-selected="true" data-t="p1">Stock finder</button><button role="tab" aria-selected="false" data-t="p2">Scorecard &amp; DCF</button><button id="inst" class="btn s" hidden style="margin:0 0 6px auto">Install app</button></nav></div></header>
+<main class="w">
+<section id="p1" class="on">
+<div class="card"><h2>Find a stock</h2>
+<div class="srow"><div class="ac"><input id="q" placeholder="Type the first letters of a name or symbol, e.g. TA, RELI, HDFC" autocomplete="off" aria-label="Search stock"><div id="qa" class="aclist" hidden></div></div><button class="btn s" id="allBtn">All stocks</button></div>
+<div id="recent" class="chips"></div><p id="dstat" class="note" style="margin-top:12px">Loading data…</p>
+<details><summary class="note">Use your own files instead (optional)</summary><div class="g" style="margin-top:10px"><label>NIFTY index CSV (OHLC)<input type="file" id="uIdx" accept=".csv"></label><label>Fundamentals CSV (ticker, sector, cap, rg, eg, roe...)<input type="file" id="uFu" accept=".csv"></label></div><div class="row"><button class="btn s" id="uDemo">Try synthetic demo universe</button></div></details></div>
+<div id="info"></div>
+<div id="browse"><div class="card"><h2>All stocks</h2><p class="note">Tap a stock to open it. Use the letters to jump to a company name, or filter and sort below.</p><div id="letters" class="chips" style="margin:0 0 12px"></div><div class="g"><label>Segment<select id="kSeg"><option value="">All</option><option>Large</option><option>Mid</option><option>Small</option><option>Micro</option><option>Other</option><option>SME</option></select></label><label>Industry<select id="kSec"><option value="">All</option></select></label><label>Show<select id="kMode"><option value="a">All stocks</option><option value="q">Quality compounders</option><option value="u">Undervalued candidates</option><option value="t">Possible value traps</option><option value="f">Red-flagged</option></select></label><label>Data confidence<select id="kConf"><option value="">All</option><option value="m">Medium or high</option><option value="h">High only</option></select></label><label>Sort by<select id="kSort"><option value="name">Name A-Z</option><option value="score">Score (best first)</option><option value="mcap">Market cap</option><option value="pe">Lowest P/E</option><option value="roe">Highest ROE</option><option value="dy">Dividend yield</option><option value="r12">12-month move</option><option value="hi">Closest to 52-week high</option><option value="lo">Closest to 52-week low</option></select></label></div></div><div id="kOut"></div></div>
+<details class="card"><summary>How it works</summary><ul>
+<li><b>Data:</b> a job downloads delayed Yahoo Finance prices and company figures for about 750 NSE stocks (more if enabled) and publishes them with this page. The status line shows the date of the latest prices.</li>
+<li><b>Score:</b> 0-100 from about 30 measures in 12 groups (growth, profitability, balance sheet, cash flow, valuation, income, ownership, momentum, risk, liquidity, industry, business quality). A measure with no data is left out and the rest re-weighted, so every stock is scored on what exists. The <b>confidence</b> label tells you how much of the model had data.</li>
+<li><b>Outlook:</b> bear/base/bull prices blend a rough DCF, the stock's own past 6-month outcomes, its volatility and its past bull and bear phases. It maps possibilities; it is not a forecast.</li>
+<li><b>Not in the free data:</b> face value, promoter pledge, FII/DII split, 5-year history. These show N/A. Add pledge, governance, moat or ROCE in <code>overrides.csv</code> in the private repo.</li></ul>
+<p class="note">This tool helps you understand a business. It gives no buy or sell advice.</p></details>
+</section>
+<section id="p2"><div class="card"><h2>Scorecard &amp; DCF</h2><div class="ac"><input id="q2" placeholder="Type the first letters of a name or symbol" autocomplete="off" aria-label="Search stock"><div id="qa2" class="aclist" hidden></div></div><p class="note" style="margin-top:8px">The stock chosen on the first screen appears here automatically.</p></div>
+<div id="sc"></div>
+<details class="card" id="btd"><summary>Optional: test a moving-average rule on this stock's past prices</summary>
+<div class="g" style="margin-top:12px"><label>Fast period<input id="fast" type="number" value="20" min="2"></label><label>Slow period<input id="slow" type="number" value="50" min="3"></label><label>Type<select id="type"><option>SMA</option><option>EMA</option></select></label><label>Capital<input id="cap" type="number" value="1000000"></label><label>Costs per side (bps)<input id="cost" type="number" value="10" min="0"></label><label>Slippage per side (bps)<input id="slip" type="number" value="5" min="0"></label></div>
+<p class="note">Long-only, signals at the close, fills at the next open. 100 bps = 1%.</p><div class="row"><button class="btn" id="run">Run test</button></div><div id="err"></div><div id="dq"></div>
+<details style="margin-top:10px"><summary class="note">Use your own CSV / demo data instead</summary><div class="row"><label>CSV file<input type="file" id="f" accept=".csv,.txt,.tsv"></label><button class="btn s" id="demo">Use synthetic demo data</button></div></details><div id="out"></div></details>
+</section>
+</main><footer>Educational research, not investment advice or a recommendation. Data is delayed and unaudited; verify anything important in company filings. Not a registered advisor.</footer>
+<script src="core.js"></script><script src="lab.js"></script><script src="app.js"></script><script src="ui2.js"></script></body></html>
